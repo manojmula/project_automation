@@ -1,0 +1,46 @@
+llm:
+  primary_model: qwen2.5-coder:72b
+  fallback_models:
+    - deepseek-coder-v2
+    - codestral
+    - llama3.3
+  embedding_model: bge-m3
+  context_window_guard: 0.90      # abort if >90% of context used
+  max_retries: 3
+  retry_delay_seconds: 5
+
+vector_store:
+  collections:
+    bug_knowledge: bug_knowledge
+    codebase_index: codebase_index
+    test_results: test_results
+  embedding_dim: 1024             # BGE-M3 output dim
+
+git:
+  base_branch: dev
+  branch_prefix: bugfix
+  slug_max_length: 50
+  worktree_base: /tmp/bugagent-worktrees
+
+agent:
+  max_verification_loops: 20
+  min_rca_confidence: 80          # percent
+  required_unit_coverage: 100    # percent on changed files
+
+thresholds:
+  max_bundle_delta_percent: 2
+  max_perf_degradation_percent: 5
+
+runners:
+  angular_serve_port: 4201
+  angular_serve_timeout_seconds: 60
+  playwright_timeout_ms: 30000
+
+storage:
+  db_path: data/bugagent.db
+  attachments_dir: data/bugs
+
+logging:
+  level: INFO
+  audit_dir: logs/audit
+  format: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {name}:{function}:{line} | {message}"

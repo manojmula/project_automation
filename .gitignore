@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Model weights (can be very large)
+*.gguf
+*.bin
+*.safetensors
+models/
+
+# Vector DB data
+qdrant_storage/
+chroma_db/
+
+# Agent output (generated per-run)
+output/
+data/
+logs/
+
+# APK builds
+*.apk
+*.aab
+android/app/build/
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+*.js.map
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
